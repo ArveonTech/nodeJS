@@ -1,0 +1,59 @@
+// Hash = jejak permanen, nggak bisa dibalik
+// HMAC = hash + secret key
+// Random = angka acak aman
+// Encrypt/Decrypt = bisa bolak-balik (pakai kunci)
+// Public/Private Key = aman untuk komunikasi
+// Signature = bukti otentikasi
+
+🗺️ Peta Alur Crypto di Node.js
+1. Hashing
+
+🔹 Fungsi: crypto.createHash()
+🔹 Input: string, buffer, stream
+🔹 Output: hash (irreversible)
+🔹 Use case:
+a. Simpan password (bcrypt lebih umum tapi konsep sama)
+b. File checksum (cek integritas download)
+c. Buat ID unik
+
+2. HMAC (Hash + Secret Key)
+
+🔹 Fungsi: crypto.createHmac()
+🔹 Input: data + secret key
+🔹 Output: hash unik
+🔹 Use case:
+a. Validasi pesan API (misalnya webhook)
+b. Cegah data dimodifikasi pihak ketiga
+
+3. Random Values
+
+🔹 Fungsi: crypto.randomBytes()
+🔹 Output: buffer berisi byte random
+🔹 Use case:
+a. Generate API key
+b. Session ID / Token login
+c. Salt untuk password hashing
+
+4. Encryption / Decryption (Symmetric)
+
+🔹 Fungsi: crypto.createCipheriv() + crypto.createDecipheriv()
+🔹 Algoritma: AES, DES, dll
+🔹 Butuh: key + IV
+🔹 Use case:
+a. Enkripsi file
+b. Enkripsi pesan antar server
+
+5. Public Key Cryptography (Asymmetric)
+
+🔹 Fungsi: crypto.generateKeyPair(), crypto.publicEncrypt(), crypto.privateDecrypt()
+🔹 Algoritma: RSA, EC, dll
+🔹 Use case:
+a. Kirim data aman pakai public key → cuma bisa dibuka private key
+b. Sistem login berbasis certificate
+
+6. Digital Signature
+
+🔹 Fungsi: crypto.sign() + crypto.verify()
+🔹 Use case:
+a. Verifikasi kalau data beneran dari pengirim asli
+b. Blockchain, transaksi, sertifikat SSL
